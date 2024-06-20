@@ -1,10 +1,10 @@
-%global package_speccommit 58133bcf34bf1e191519cf2d13e2125abba42b90
-%global package_srccommit v2.3.1
+%global package_speccommit e4beeaf1c06a33298eeb0fdb31d921bef2e824fc
+%global package_srccommit v2.3.2
 Summary: Bootloader for EL-based distros that support Xen
 Name: linux-guest-loader
-Version: 2.3.1
+Version: 2.3.2
 Release: 1%{?xsrel}%{?dist}
-Source0: linux-guest-loader-2.3.1.tar.gz
+Source0: linux-guest-loader-2.3.2.tar.gz
 %define initrd_url https://repo.citrite.net/xs-local-contrib/citrix/xenserver/initrd-additions
 Source1: el4.5-initrd-additions.cpio
 Source2: el4.6-initrd-additions.cpio
@@ -72,6 +72,9 @@ Linux distros.
 %{pkgdatadir}/*
 
 %changelog
+* Mon May 13 2024 Alejandro Vallejo <alejandro.vallejo@cloud.com> - 2.3.2-1
+- Stop eliloader from relying on the PATH to find pygrub
+
 * Thu Feb 14 2019 Ross Lagerwall <ross.lagerwall@citrix.com> - 2.3.1-1
 - CA-294507: add force/lazy flag to make umount more robust
 
