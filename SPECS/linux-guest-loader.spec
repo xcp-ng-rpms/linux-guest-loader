@@ -1,9 +1,9 @@
-%global package_speccommit e4beeaf1c06a33298eeb0fdb31d921bef2e824fc
+%global package_speccommit 570675e7e128055d3adac7143989be3ce95ba683
 %global package_srccommit v2.3.2
 Summary: Bootloader for EL-based distros that support Xen
 Name: linux-guest-loader
 Version: 2.3.2
-Release: 1%{?xsrel}%{?dist}
+Release: 2%{?xsrel}%{?dist}
 Source0: linux-guest-loader-2.3.2.tar.gz
 %define initrd_url https://repo.citrite.net/xs-local-contrib/citrix/xenserver/initrd-additions
 Source1: el4.5-initrd-additions.cpio
@@ -32,6 +32,7 @@ BuildArch: noarch
 BuildRequires: python-devel python-setuptools
 Requires: gzip
 Requires: xz
+Requires: xcp-python-libs
 
 %description
 Bootloader for EL-based distros that support Xen.
@@ -72,6 +73,9 @@ Linux distros.
 %{pkgdatadir}/*
 
 %changelog
+* Wed Aug 21 2024 Lin Liu <Lin.Liu01@cloud.com> - 2.3.2-2
+- CP-4914: Requires xcp-python-libs for eliloader
+
 * Mon May 13 2024 Alejandro Vallejo <alejandro.vallejo@cloud.com> - 2.3.2-1
 - Stop eliloader from relying on the PATH to find pygrub
 
